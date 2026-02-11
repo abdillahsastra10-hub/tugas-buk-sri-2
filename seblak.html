@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJURAGAN SEBLAK 🔥</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="hero">
+  <h1>DJURAGAN SEBLAK 🔥</h1>
+  <p>Pedasnya Juara • Nongkrong & Delivery</p>
+  <button id="modeToggle">🌙 Dark Mode</button>
+</header><nav>
+  <a href="#tentang">Tentang</a>
+  <a href="#menu">Menu</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#review">Review</a>
+  <a href="#order">Order</a>
+  <a href="#lokasi">Lokasi</a>
+</nav><section id="tentang" class="section reveal">
+  <h2>Tentang Kami</h2>
+  <p>DJURAGAN SEBLAK menyediakan berbagai varian seblak dengan level pedas 🌶️ yang pastinya bisa buat kamu nagihh , Selain menu reguler, kami juga menyediakan seblak prasmanan, 
+    sehingga pelanggan dapat memilih sendiri topping dan tingkat kepedasan sesuai selera masing-masing. 1–5, minuman segar, dan suasana nyaman.</p>
+</section><section id="menu" class="section reveal">
+  <h2>Menu & Harga (Klik)</h2>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showDetail('Seblak Original','Rp15.000 • Level pedas 1–5','img/seblak1.jpg')">
+      <img src="img/seblak1.jpg"><h3>Seblak Original</h3>
+    </div>
+    <div class="menu-card" onclick="showDetail('Seblak Ceker','Rp18.000 • Level pedas 1–5','img/seblak2.jpg')">
+      <img src="img/seblak2.jpg"><h3>Seblak Ceker</h3>
+    </div>
+    <div class="menu-card" onclick="showDetail('Es Teh Jumbo','Rp5.000','img/minum1.jpg')">
+      <img src="img/minum1.jpg"><h3>Es Teh Jumbo</h3>
+    </div>
+  </div>
+</section><section id="galeri" class="section reveal">
+  <h2>Galeri & Slider</h2>
+  <div class="slider">
+    <img id="slide" src="img/toko1.jpg">
+  </div>
+</section><section id="review" class="section reveal">
+  <h2>Review Pembeli ⭐</h2>
+  <div id="reviewList"></div>
+  <form id="reviewForm">
+    <input id="nama" placeholder="Nama" required>
+    <textarea id="komentar" placeholder="Komentar" required></textarea>
+    <button>Kirim Review</button>
+  </form>
+</section><section id="order" class="section order reveal">
+  <h2>Pesan Sekarang</h2>
+  <a class="btn" href="https://gofood.co.id" target="_blank">GoFood</a>
+  <a class="btn" href="https://shopee.co.id/m/shopeefood" target="_blank">ShopeeFood</a>
+</section><section id="lokasi" class="section reveal">
+  <h2>Lokasi</h2>
+  <p>Jl. Contoh No.123, Kota Anda</p>
+  <iframe src="https://maps.google.com/maps?q=medanRingRoad&output=embed"></iframe>
+</section><footer>© 2026 Seblak Nampol 🔥</footer><div id="popup" class="popup"><div class="popup-box"><span onclick="closePopup()">✖</span><h3 id="pTitle"></h3><img id="pImg"><p id="pDesc"></p></div></div><!-- STYLE --><style>
+:root{--bg:#fff;--text:#222;--primary:#ff5722}
+.dark{--bg:#121212;--text:#eee}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--text)}
+.hero{padding:80px;text-align:center;background:linear-gradient(#ff5722,#ff7043);color:#fff}
+nav{display:flex;justify-content:center;gap:15px;background:#333;position:sticky;top:0}
+nav a{color:#fff;padding:12px;text-decoration:none}
+.section{padding:40px;max-width:1000px;margin:auto}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.menu-card{background:#f5f5f5;border-radius:10px;overflow:hidden;cursor:pointer;transition:.3s}
+.menu-card:hover{transform:scale(1.05)}
+.menu-card img{width:100%;height:150px;object-fit:cover}
+.slider img{width:100%;height:300px;object-fit:cover;border-radius:10px}
+.btn{background:var(--primary);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;margin:5px;display:inline-block}
+iframe{width:100%;height:300px;border:0;border-radius:10px}
+footer{text-align:center;background:#333;color:#fff;padding:20px}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6)}
+.popup-box{background:#fff;max-width:400px;margin:100px auto;padding:20px;border-radius:10px}
+form input,form textarea{width:100%;padding:10px;margin:5px 0}
+form button{width:100%;padding:10px;background:var(--primary);color:#fff;border:0}
+
+/* Scroll Animation */
+.reveal{opacity:0;transform:translateY(60px);transition:all .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+</style><!-- SCRIPT --><script>
+// === Dark / Light Mode ===
+const toggle = document.getElementById('modeToggle');
+toggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  toggle.textContent = document.body.classList.contains('dark')
+    ? '🌞 Light Mode'
+    : '🌙 Dark Mode';
+});
+
+// === Popup Menu Detail ===
+const popup = document.getElementById('popup');
+const pTitle = document.getElementById('pTitle');
+const pImg   = document.getElementById('pImg');
+const pDesc  = document.getElementById('pDesc');
+
+function showDetail(title, desc, img) {
+  pTitle.textContent = title;
+  pDesc.textContent  = desc;
+  pImg.src = img;
+  popup.style.display = 'block';
+}
+
+function closePopup() {
+  popup.style.display = 'none';
+}
+
+// === Slider Galeri ===
+const slide = document.getElementById('slide');
+const imgs = ['img/toko1.jpg', 'img/toko2.jpg'];
+let idx = 0;
+setInterval(() => {
+  idx = (idx + 1) % imgs.length;
+  slide.src = imgs[idx];
+}, 3000);
+
+// === Review + localStorage ===
+const form = document.getElementById('reviewForm');
+const list = document.getElementById('reviewList');
+
+let reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+
+function renderReviews() {
+  list.innerHTML = '';
+  reviews.forEach(r => {
+    const p = document.createElement('p');
+    p.innerHTML = '⭐ <b>${r.n}</b>: ${r.k}';
+    list.appendChild(p);
+  });
+}
+renderReviews();
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value;
+  const komentar = document.getElementById('komentar').value;
+  reviews.push({ n: nama, k: komentar });
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+  form.reset();
+  renderReviews();
+});
+
+
+// === Scroll Animation ===
+const reveals = document.querySelectorAll('.reveal');
+function revealOnScroll(){
+  reveals.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+</script></body>
+</html>
